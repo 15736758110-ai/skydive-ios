@@ -1,0 +1,17 @@
+name: Probe runners
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-latest, macos-26, macos-15, xcode-27]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Report image and Xcode
+        run: |
+          sw_vers
+          xcodebuild -version
